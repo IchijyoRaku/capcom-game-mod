@@ -4,10 +4,9 @@
 
 ## 安装
 
-1. 确保《鬼泣 5》已安装 REFramework。
+1. 确保《鬼泣 5》已安装支持中文显示的新版 REFramework。
 2. 打开 [DMC5QuickStart.lua](./DMC5QuickStart.lua)，点击 **Download raw file**，将脚本放入游戏目录下的 `reframework/autorun/`。
-3. 将 [fonts](./fonts/) 中的 [中文字体](./fonts/DMC5QuickStart-CN.otf) 和 [字体许可](./fonts/DMC5QuickStart-CN.LICENSE.txt) 放入 `reframework/fonts/`。
-4. 启动游戏，打开 REFramework 的 **Script Generated UI**，展开 **DMC5 - Quick Start**。
+3. 启动游戏，打开 REFramework 的 **Script Generated UI**，展开 **DMC5 - Quick Start**。
 
 菜单默认显示英文，在 **Language** 中选择 **Chinese** 即可切换为简体中文。语言和参数自动保存在 `reframework/data/DMC5QuickStart.json`，与其他脚本互不影响。
 
@@ -31,4 +30,4 @@
 
 ## 卸载
 
-移除该脚本和对应的字体文件即可。若想清除设置，再删除对应的 JSON 配置文件。
+移除该脚本即可。若想清除设置，再删除对应的 JSON 配置文件。

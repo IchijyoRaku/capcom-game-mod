@@ -441,10 +441,8 @@ local successCN = {
     ["Royal Release (extended)"] = "完美释放（延长判定）",
 }
 
--- 独立字体只包含本菜单所需的字形。未安装时沿用 REFramework 当前字体。
-local fontOK, font = pcall(imgui.load_font, "DanteRoyalGuard-CN.otf", 18,
-    {0x20, 0x7E, 0x3000, 0x303F, 0x4E00, 0x9FFF, 0xFF00, 0xFFEF, 0})
-local function drawMenu(zh)
+re.on_draw_ui(function()
+    local zh = cfg.language == "zh"
     if not imgui.tree_node((zh and "但丁 - 皇家护卫" or "Dante - Royal Guard") .. "###DanteRoyalGuard") then return end
     local switched, lang = imgui.combo(zh and "语言" or "Language", zh and 2 or 1,
         {"English", zh and "简体中文" or "Chinese"})
@@ -489,14 +487,6 @@ local function drawMenu(zh)
     imgui.text(zh and ("上次成功：" .. (successCN[state.last] or "-")) or ("Last success: " .. state.last))
     if not a and not b and not adjustingGauge then save() end
     imgui.tree_pop()
-end
-
-re.on_draw_ui(function()
-    local zh = cfg.language == "zh"
-    local useFont = zh and fontOK and font
-    if useFont then imgui.push_font(font) end
-    drawMenu(zh)
-    if useFont then imgui.pop_font() end
 end)
 re.on_config_save(save)
 re.on_script_reset(save)
